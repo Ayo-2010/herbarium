@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbarium — Cabinet of the Eastern Flora</title>
+<meta name="description" content="A Victorian botanical archive: searchable pressed specimens, engraved plates, field notes and an accession ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Mrs+Saint+Delafield&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="archive">
+
+<header class="archive-head">
+  <div class="title-block">
+    <p class="eyebrow">Oxford Botanical Exchange · Vol. II · MDCCCLXXXIV</p>
+    <h1>Herbarium</h1>
+    <p class="subtitle">Cabinet of the Eastern Flora · pressed specimens &amp; field notes</p>
+    <p class="fleuron" aria-hidden="true">❦</p>
+  </div>
+  <div class="archive-stamp" aria-hidden="true">
+    <span>Botanical</span>
+    <strong>Exchange</strong>
+    <span>Oxford · 1884</span>
+  </div>
+</header>
+
+<main class="worktable">
+
+  <aside class="index-panel" aria-labelledby="indexHeading">
+    <div class="panel-heading">
+      <h2 id="indexHeading">Index specierum</h2>
+      <span class="sheet-count" id="indexCount">12 sheets</span>
+    </div>
+
+    <div class="search-wrap">
+      <label class="sr-only" for="searchInput">Search the specimen index</label>
+      <input type="search" id="searchInput" placeholder="Search name, place, collector" autocomplete="off">
+      <span class="search-glyph" aria-hidden="true">⌕</span>
+    </div>
+
+    <div class="season-filter" id="seasonFilter" role="group" aria-label="Filter by season">
+      <button type="button" data-season="all" aria-pressed="true">All</button>
+      <button type="button" data-season="Spring" aria-pressed="false">Spring</button>
+      <button type="button" data-season="Summer" aria-pressed="false">Summer</button>
+      <button type="button" data-season="Autumn" aria-pressed="false">Autumn</button>
+      <button type="button" data-season="Winter" aria-pressed="false">Winter</button>
+    </div>
+
+    <div class="filter-line">
+      <span id="filterNote">All drawers · all seasons</span>
+      <button type="button" id="clearFilters" hidden>Clear</button>
+    </div>
+
+    <ul class="specimen-index" id="specimenIndex"></ul>
+    <p class="index-empty" id="indexEmpty" hidden>No sheets answer this description. <button type="button" id="emptyReset">Return to the whole cabinet</button></p>
+
+    <p class="index-foot">Sheets are arranged by their Latin binomial. Pull a brass drawer below to narrow the cabinet.</p>
+    <div class="favourites-line"><span aria-hidden="true">★</span> <span id="favouriteCount">0</span> starred sheets</div>
+  </aside>
+
+  <section class="sheet-stage" aria-label="Mounted specimen sheet">
+    <div class="mount-board">
+      <span class="board-screw screw-a" aria-hidden="true"></span>
+      <span class="board-screw screw-b" aria-hidden="true"></span>
+      <article class="specimen-sheet" id="specimenSheet" aria-labelledby="sheetLatin">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
+        <span class="sheet-star" id="sheetStar" aria-hidden="true">★</span>
+        <div class="mount-stamp" id="mountStamp">Mounted<br><em>Herb. Oxon.</em></div>
+        <p class="sheet-script" id="sheetScript" aria-hidden="true"></p>
+
+        <div class="plant-area">
+          <svg id="plantSvg" viewBox="0 0 520 600" role="img" aria-labelledby="plantTitle">
+            <title id="plantTitle">Pressed plant specimen</title>
+            <g id="plantArt"></g>
+          </svg>
+          <span class="sheet-folio" id="sheetFolio">fol. 41</span>
+          <span class="press-note" aria-hidden="true">pressed &amp; dried</span>
+        </div>
+
+        <div class="sheet-label">
+          <div class="label-top">
+            <span class="sheet-plate" id="sheetPlate">PL. 041</span>
+            <span class="sheet-season" id="sheetSeason">Summer</span>
+          </div>
+          <h2 class="sheet-latin" id="sheetLatin">Rosa canina L.</h2>
+          <p class="sheet-common"><span id="sheetCommon">Dog Rose</span> · <em id="sheetFamily">Rosaceae</em></p>
+          <dl class="sheet-meta">
+            <div><dt>Locality</dt><dd id="sheetLocality">Hedgerow below Wytham Wood, Berkshire</dd></div>
+            <div><dt>Collected</dt><dd id="sheetDate">14 June 1887</dd></div>
+            <div><dt>Collector</dt><dd id="sheetCollector">E. M. Hartley</dd></div>
+            <div><dt>Habitat</dt><dd id="sheetHabitat">Hedgerow, clay soil</dd></div>
+          </dl>
+          <p class="sheet-determination">Det. <span id="sheetDet">E. M. Hartley</span> · Herb. Oxon. · Acc. <span id="sheetAcc">1887/41</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <aside class="notes-panel" aria-labelledby="notesHeading">
+    <div class="panel-heading">
+      <h2 id="notesHeading">Schedule</h2>
+      <span class="sheet-count" id="sheetRef">PL. 041</span>
+    </div>
+
+    <dl class="record">
+      <div><dt>Family</dt><dd id="recordFamily">Rosaceae</dd></div>
+      <div><dt>Season</dt><dd id="recordSeason">Summer</dd></div>
+      <div><dt>Locality</dt><dd id="recordLocality">Hedgerow below Wytham Wood, Berkshire</dd></div>
+      <div><dt>Collected</dt><dd id="recordDate">14 June 1887</dd></div>
+      <div><dt>Collector</dt><dd id="recordCollector">E. M. Hartley</dd></div>
+      <div><dt>Habitat</dt><dd id="recordHabitat">Hedgerow, clay soil</dd></div>
+    </dl>
+
+    <div class="toggle-row">
+      <button type="button" id="favBtn" aria-pressed="false">☆ Favourite</button>
+      <button type="button" id="mountBtn" aria-pressed="true">Mounted</button>
+    </div>
+
+    <label class="notes-label" for="fieldNotes">Field notes</label>
+    <textarea id="fieldNotes" rows="6" maxlength="700" spellcheck="true"></textarea>
+    <p class="notes-status" id="notesStatus">Ink is dry. Notes are kept in the archive ledger.</p>
+
+    <div class="accession">
+      <button type="button" class="accession-toggle" id="newSpecimenBtn" aria-expanded="false" aria-controls="addForm">+ Accession a new specimen</button>
+      <form id="addForm" novalidate hidden>
+        <div class="field">
+          <label for="addLatin">Latin binomial</label>
+          <input type="text" id="addLatin" maxlength="60" placeholder="Viola odorata L." required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="addCommon">Common name</label>
+            <input type="text" id="addCommon" maxlength="40" placeholder="Sweet violet">
+          </div>
+          <div class="field">
+            <label for="addFamily">Family</label>
+            <select id="addFamily">
+              <option>Rosaceae</option>
+              <option>Asteraceae</option>
+              <option>Apiaceae</option>
+              <option>Lamiaceae</option>
+              <option>Orchidaceae</option>
+              <option>Papaveraceae</option>
+              <option>Primulaceae</option>
+              <option>Plantaginaceae</option>
+              <option>Araliaceae</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="addSeason">Season</label>
+            <select id="addSeason">
+              <option>Spring</option>
+              <option>Summer</option>
+              <option>Autumn</option>
+              <option>Winter</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="addDate">Collection date</label>
+            <input type="date" id="addDate">
+          </div>
+        </div>
+        <div class="field">
+          <label for="addLocality">Locality</label>
+          <input type="text" id="addLocality" maxlength="80" placeholder="Meadow at Binsey, Oxfordshire">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="addCollector">Collector</label>
+            <input type="text" id="addCollector" maxlength="40" placeholder="A. Pemberton">
+          </div>
+          <div class="field">
+            <label for="addHabitat">Habitat</label>
+            <input type="text" id="addHabitat" maxlength="60" placeholder="Damp meadow">
+          </div>
+        </div>
+        <div class="field">
+          <label for="addNotes">Field note</label>
+          <textarea id="addNotes" rows="2" maxlength="400" placeholder="Pressed at once; corolla pale."></textarea>
+        </div>
+        <p class="form-message" id="formMessage" role="status"></p>
+        <button type="submit" class="accession-submit">Enter in the ledger</button>
+      </form>
+    </div>
+  </aside>
+
+</main>
+
+<section class="drawer-bank" aria-labelledby="drawerHeading">
+  <div class="drawer-heading">
+    <h2 id="drawerHeading">Family cabinet</h2>
+    <p>Pull a brass label to filter the index</p>
+  </div>
+  <div class="drawers" id="familyDrawers"></div>
+</section>
+
+<footer class="archive-foot">
+  <p>Cabinet of the Eastern Flora · Vol. II · <span id="footerCount">12</span> sheets</p>
+  <p>Every plate is drawn in code. The localities are a fiction of the archive.</p>
+</footer>
+
+</div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
