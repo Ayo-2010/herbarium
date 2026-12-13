@@ -2,6 +2,14 @@
 
 A Victorian botanical archive laid out as a cabinet spread: ivory paper, bottle-green mounting board, copper stamping, engraved serif type and a pressed-plant plate drawn entirely in SVG. It reads like a working herbarium, not a dashboard.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## What it does
 
 - Searchable index of twelve accessioned specimens by Latin name, common name, family, locality, collector or plate number.
